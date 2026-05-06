@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherWise - Your Personal Weather App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <div class="overlay">
+            <div class="container">
+                <header class="header">
+                    <h1 class="title">
+                        🌤️ WeatherWise 
+                        <span class="live-indicator"></span>
+                    </h1>
+                    <button class="unit-toggle" id="unitToggle">🌡️ Switch to °F</button>
+                </header>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <div class="search-form">
+                        <div class="search-input-wrapper">
+                            <input 
+                                type="text" 
+                                id="cityInput" 
+                                placeholder="🔍 Search for a city..." 
+                                class="search-input"
+                                autocomplete="off"
+                            >
+                            <div class="search-history-dropdown" id="searchHistoryDropdown" style="display: none;"></div>
+                        </div>
+                        <button class="search-btn" id="searchBtn">Search</button>
+                        <button class="location-btn" id="locationBtn">📍 My Location</button>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+                <!-- Loading Spinner -->
+                <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Loading weather data...</p>
+                </div>
+
+                <!-- Main Content -->
+                <div id="mainContent" style="display: none;">
+                    <!-- Favorites Button -->
+                    <div class="favorites-section">
+                        <button class="favorite-btn" id="favoriteBtn">☆ Add to Favorites</button>
+                    </div>
+
+                    <!-- Weather Card -->
+                    <div class="weather-card glass-card fade-in" id="weatherCard">
+                        <div class="weather-header">
+                            <div class="city-info">
+                                <h2 class="city-name" id="cityName">Loading...</h2>
+                                <p class="weather-desc" id="weatherDesc">Loading...</p>
+                            </div>
+                            <div id="weatherIcon" class="weather-icon-emoji">🌡️</div>
+                        </div>
+                        
+                        <div class="temperature-section">
+                            <div class="main-temp" id="mainTemp">--°C</div>
+                            <div class="feels-like" id="feelsLike">Feels like --°C</div>
+                        </div>
+                        
+                        <!-- Extra Info: Sunrise/Sunset + UV Index -->
+                        <div class="extra-info-grid">
+                            <div class="extra-info-card">
+                                <div class="extra-icon">🌅</div>
+                                <div class="extra-label">Sunrise</div>
+                                <div class="extra-value" id="sunrise">--:--</div>
+                            </div>
+                            <div class="extra-info-card">
+                                <div class="extra-icon">🌇</div>
+                                <div class="extra-label">Sunset</div>
+                                <div class="extra-value" id="sunset">--:--</div>
+                            </div>
+                            <div class="extra-info-card">
+                                <div class="extra-icon">☀️</div>
+                                <div class="extra-label">UV Index</div>
+                                <div class="extra-value" id="uvIndex">--</div>
+                            </div>
+                            <div class="extra-info-card">
+                                <div class="extra-icon">👁️</div>
+                                <div class="extra-label">Visibility</div>
+                                <div class="extra-value" id="visibility">-- km</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">💧</div>
+                                <div class="stat-value" id="humidity">--%</div>
+                                <div class="stat-label">Humidity</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🌬️</div>
+                                <div class="stat-value" id="windSpeed">-- km/h</div>
+                                <div class="stat-label">Wind Speed</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">🧭</div>
+                                <div class="stat-value" id="windDir">--</div>
+                                <div class="stat-label">Wind Direction</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">📊</div>
+                                <div class="stat-value" id="pressure">-- hPa</div>
+                                <div class="stat-label">Pressure</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hourly Forecast -->
+                    <div class="hourly-section fade-in">
+                        <h3 class="section-title">⏰ 24-Hour Forecast</h3>
+                        <div class="hourly-grid" id="hourlyGrid"></div>
+                    </div>
+
+                    <!-- Air Quality -->
+                    <div class="air-quality-card glass-card fade-in" id="airQualityCard" style="display: none;">
+                        <h3 class="section-title">🌬️ Air Quality Index</h3>
+                        <div class="aqi-main">
+                            <div class="aqi-value" id="aqiLevel">Good</div>
+                            <div class="aqi-number" id="aqiNumber">AQI: --</div>
+                            <div class="aqi-description" id="aqiDesc">Air quality is satisfactory</div>
+                        </div>
+                        <div class="pollutants-grid" id="pollutantsGrid"></div>
+                    </div>
+
+                    <!-- 5-Day Forecast -->
+                    <div class="forecast-section fade-in">
+                        <h3 class="section-title">5-Day Forecast</h3>
+                        <div class="forecast-grid" id="forecastGrid"></div>
+                    </div>
+
+                    <!-- Favorites List -->
+                    <div class="favorites-container fade-in" id="favoritesContainer" style="display: none;">
+                        <h3 class="section-title">⭐ Favorite Cities</h3>
+                        <div class="favorites-list" id="favoritesList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
